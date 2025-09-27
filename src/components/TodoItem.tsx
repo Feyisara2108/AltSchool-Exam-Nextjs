@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import { TodoItemProps } from '../types/index';
 
 const TodoItem: React.FC<TodoItemProps> = ({ todo, onToggle, onEdit, onDelete }) => {
@@ -14,7 +14,7 @@ const TodoItem: React.FC<TodoItemProps> = ({ todo, onToggle, onEdit, onDelete })
 
       <div className="todo-content">
         <Link 
-          to={`/todos/${todo.id}`} 
+          href={`/tododetail/${todo.id}`} 
           className={`todo-title-text ${todo.completed ? 'completed' : ''}`}
           style={{ textDecoration: 'none', color: 'inherit' }}
         >
